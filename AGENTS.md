@@ -6,7 +6,7 @@ Use `snake_case` for Python files, modules, functions, and variables. Use Pascal
 
 - **Register routes or change API policy**. `src/app/main.py` (`create_app`), `src/app/api/registry.py` (`EndpointId`, `Policy`, `policies`), and the feature's `router.py` and `schemas.py`.
 - **Shape a response**. `src/app/api/schemas.py` (`DTO`, `Success`, `snapshot`) and the closest feature DTOs.
-- **Apply request policy and handle errors**. `src/app/api/dependencies.py` (`RequestContext`, `context`), `src/app/api/middleware.py` (`PolicyMiddleware`), and `src/app/core/errors.py` (`ApiError`).
+- **Apply request policy and handle errors**. `src/app/api/dependencies.py` (`context`), `src/app/core/context.py` (`Context`), `src/app/api/middleware.py` (`PolicyMiddleware`), and `src/app/core/errors.py` (`ApiError`).
 - **Manage database sessions**. `src/app/database/engine.py`.
 - **Reuse shared infrastructure**. Use `src/app/platform/rate_limit/service.py` (`Limiter`), `src/app/core/clock.py` for time, and `src/app/core/blocking.py` for blocking I/O.
 <!-- @feature:redis:start -->
