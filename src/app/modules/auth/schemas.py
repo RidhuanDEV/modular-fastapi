@@ -4,12 +4,12 @@ from uuid import UUID
 from pydantic import Field, field_validator
 
 from app.api.schemas import DTO
-from app.core.inputs import Email
+from app.core.inputs import Email, NewPassword
 
 
 class Register(DTO):
     email: Email
-    password: str = Field(min_length=6, max_length=1024)
+    password: NewPassword
 
     @field_validator("email", mode="before")
     @classmethod

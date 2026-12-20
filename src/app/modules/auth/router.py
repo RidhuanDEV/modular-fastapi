@@ -63,4 +63,4 @@ async def logout(
 
 @router.get("/me", operation_id=EndpointId.ME)
 async def me(ctx: RequestContext) -> Success[CurrentUser]:
-    return Success(data=service.current_user(ctx.require_actor()))
+    return Success(data=service.current_user(await ctx.current_user()))
