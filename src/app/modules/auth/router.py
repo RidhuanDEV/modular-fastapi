@@ -4,7 +4,14 @@ from app.api.dependencies import AppRuntime, RequestContext
 from app.api.registry import EndpointId
 from app.api.schemas import Success
 from app.modules.auth import refresh_cookie, service
-from app.modules.auth.schemas import AuthUser, Login, PublicTokens, Refresh, Register
+from app.modules.auth.schemas import (
+    AuthUser,
+    CurrentUser,
+    Login,
+    PublicTokens,
+    Refresh,
+    Register,
+)
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
 
@@ -20,7 +27,9 @@ async def login(
 ) -> Success[PublicTokens]:
     await run.limiter.check(ctx.policy, f"account:{str(dto.email).strip().lower()}")
     tokens = await service.login(ctx, dto, run.settings)
-    return Success(data=refresh_cookie.issue(response, tokens, run.settings))
+    return Success(
+        success=True, data=refresh_cookie.issue(response, tokens, run.settings)
+    )
 
 
 @router.post(
@@ -35,7 +44,9 @@ async def refresh(
 ) -> Success[PublicTokens]:
     raw = refresh_cookie.token(request, dto.refreshToken, run.settings)
     tokens = await service.refresh(ctx, raw, run.settings)
-    return Success(data=refresh_cookie.issue(response, tokens, run.settings))
+    return Success(
+        success=True, data=refresh_cookie.issue(response, tokens, run.settings)
+    )
 
 
 @router.post("/logout", operation_id=EndpointId.LOGOUT, status_code=204)
@@ -51,5 +62,5 @@ async def logout(
 
 
 @router.get("/me", operation_id=EndpointId.ME)
-async def me(ctx: RequestContext) -> Success[AuthUser]:
-    return Success(data=service.public_user(ctx.require_actor()))
+async def me(ctx: RequestContext) -> Success[CurrentUser]:
+    return Success(data=service.current_user(await ctx.current_user()))
