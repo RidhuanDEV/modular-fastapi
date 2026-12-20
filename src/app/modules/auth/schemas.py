@@ -36,6 +36,16 @@ class AuthUser(DTO):
     updatedAt: datetime
 
 
+class CurrentUser(AuthUser):
+    # @feature:rbac:start
+    # Live grants for showing or hiding UI. Every endpoint still checks access.
+    permissions: list[str]
+    # @feature:rbac:end
+    # @feature:!rbac:start
+    pass
+    # @feature:!rbac:end
+
+
 class Tokens(DTO):
     token: str
     refreshToken: str
